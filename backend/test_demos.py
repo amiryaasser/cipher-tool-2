@@ -188,20 +188,20 @@ def test_sign_and_verify_signs_full_digest():
 
 def test_signature_with_random_keys():
     k = rsa.random_keys()
-    s = signature.sign("Pay Maria 100", k["private"])
+    s = signature.sign("Pay Amir 100", k["private"])
     assert all(int(x) < k["n"] for x in s["signature"].split())
-    assert signature.verify("Pay Maria 100", s["signature"], k["public"])["valid"]
+    assert signature.verify("Pay Amir 100", s["signature"], k["public"])["valid"]
 
 
 def test_tampered_message_or_signature_fails():
     k = rsa.keys_from_primes(1009, 99991)
-    s = signature.sign("Pay Maria 100", k["private"])
-    assert not signature.verify("Pay Maria 900", s["signature"], k["public"])["valid"]
+    s = signature.sign("Pay Amir 100", k["private"])
+    assert not signature.verify("Pay Amir 900", s["signature"], k["public"])["valid"]
     nums = s["signature"].split()
     nums[0] = str((int(nums[0]) + 1) % k["n"])
-    v = signature.verify("Pay Maria 100", " ".join(nums), k["public"])
+    v = signature.verify("Pay Amir 100", " ".join(nums), k["public"])
     assert not v["valid"] and not v["chunks"][0]["match"] and v["chunks"][1]["match"]
-    assert not signature.verify("Pay Maria 100", " ".join(nums[:-1]), k["public"])["valid"]
+    assert not signature.verify("Pay Amir 100", " ".join(nums[:-1]), k["public"])["valid"]
 
 
 def test_api_signature_flow():

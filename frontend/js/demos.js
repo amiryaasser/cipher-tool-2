@@ -518,7 +518,7 @@ export function renderSignature(headerEl, bodyEl, handoff) {
     id: "sigMsg",
     dir: "auto",
     placeholder: "Message to hash with SHA-256 and sign...",
-  }, "Pay Maria 100 credits on Tuesday.");
+  }, "Pay Amir 100 credits on Tuesday.");
   const sigInput = el("textarea", {
     id: "sigVal",
     dir: "ltr",
@@ -636,7 +636,7 @@ export function renderSignature(headerEl, bodyEl, handoff) {
         type: "button",
         onClick: async () => {
           await genKeys();
-          msgInput.value = "Pay Maria 100 credits on Tuesday.";
+          msgInput.value = "Pay Amir 100 credits on Tuesday.";
           await signMessage();
         },
       }, "Load & sign example"),
