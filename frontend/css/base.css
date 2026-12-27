@@ -1,0 +1,322 @@
+/* Design system: SIGINT / Hardware Cryptanalysis Bench */
+:root {
+  --bg: #0b0d0f;
+  --surface: #12161a;
+  --surface-2: #181d23;
+  --surface-3: #1e252d;
+  --border: #252e38;
+  --border-strong: #374352;
+
+  --text: #e6ecf2;
+  --text-dim: #9aa7b4;
+  --text-muted: #6c7a89;
+
+  --amber: #f5a623;
+  --amber-dim: rgba(245, 166, 35, 0.14);
+  --amber-line: rgba(245, 166, 35, 0.45);
+  --cyan: #2dd4bf;
+  --cyan-dim: rgba(45, 212, 191, 0.13);
+  --crimson: #f43f5e;
+  --crimson-dim: rgba(244, 63, 94, 0.14);
+  --green: #34d399;
+  --green-dim: rgba(52, 211, 153, 0.13);
+
+  --mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --sans: "Inter", "Segoe UI", "Tahoma", system-ui, -apple-system, sans-serif;
+
+  --radius: 4px;
+  --topbar-h: 54px;
+  --sidebar-w: 248px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle technical coordinate grid background */
+body {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 999;
+  background: var(--amber);
+  color: #090b0d;
+  padding: 6px 12px;
+  font-weight: 700;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--mono);
+}
+
+/* Typography helpers */
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.bidi {
+  unicode-bidi: plaintext;
+}
+
+/* Form controls */
+label,
+.field-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  background: #080a0c;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+  unicode-bidi: plaintext;
+}
+
+input[dir="auto"],
+textarea[dir="auto"] {
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 2px var(--amber-dim);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+select {
+  cursor: pointer;
+}
+
+input[type="range"] {
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+/* Buttons */
+button {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 8px 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--text-dim);
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+button.btn-primary {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0d0f;
+}
+
+button.btn-primary:hover:not(:disabled) {
+  background: #ffb63d;
+  border-color: #ffb63d;
+}
+
+button.btn-cyan {
+  background: var(--cyan-dim);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+button.btn-cyan:hover:not(:disabled) {
+  background: rgba(45, 212, 191, 0.24);
+}
+
+button.btn-danger {
+  background: var(--crimson-dim);
+  border-color: var(--crimson);
+  color: #fda4af;
+}
+
+button.btn-danger:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.24);
+}
+
+button.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
+button.btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+button.btn-sm {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.icon-btn {
+  padding: 6px 8px;
+}
+
+/* Badges and banners */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+.badge-amber {
+  background: var(--amber-dim);
+  border-color: var(--amber-line);
+  color: var(--amber);
+}
+
+.badge-cyan {
+  background: var(--cyan-dim);
+  border-color: rgba(45, 212, 191, 0.45);
+  color: var(--cyan);
+}
+
+.badge-green {
+  background: var(--green-dim);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--green);
+}
+
+.badge-crimson {
+  background: var(--crimson-dim);
+  border-color: rgba(244, 63, 94, 0.45);
+  color: #fda4af;
+}
+
+.alert {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.alert-error {
+  background: var(--crimson-dim);
+  border-color: rgba(244, 63, 94, 0.55);
+  color: #fecdd3;
+}
+
+.alert-warn {
+  background: var(--amber-dim);
+  border-color: var(--amber-line);
+  color: #fde68a;
+}
+
+.alert-info {
+  background: var(--cyan-dim);
+  border-color: rgba(45, 212, 191, 0.45);
+  color: #ccfbf1;
+}
+
+.alert-ok {
+  background: var(--green-dim);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #d1fae5;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

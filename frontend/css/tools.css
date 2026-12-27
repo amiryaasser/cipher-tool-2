@@ -1,0 +1,384 @@
+/* Tool-specific components: bit grids, charts, trace tables, stego diffs */
+
+/* Key-value stat strip */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.stat-cell {
+  background: #080a0c;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+}
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stat-val {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.stat-val.amber { color: var(--amber); }
+.stat-val.cyan { color: var(--cyan); }
+.stat-val.crimson { color: #fb7185; }
+.stat-val.green { color: var(--green); }
+
+/* Caesar shift visualizer */
+.shift-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.shift-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 30px;
+  padding: 4px 5px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #080a0c;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.shift-cell.active {
+  border-color: var(--amber);
+  background: var(--amber-dim);
+}
+
+.shift-cell .in-ch { color: var(--text-dim); font-size: 11px; }
+.shift-cell .arr { color: var(--text-muted); font-size: 10px; line-height: 1; }
+.shift-cell .out-ch { color: var(--cyan); font-weight: 700; }
+
+/* Tables (Break Caesar candidates, Pollard trace, Crib drag, Signature chunks) */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #080a0c;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: top;
+}
+
+.data-table th {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  position: sticky;
+  top: 0;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr.clickable {
+  cursor: pointer;
+}
+
+.data-table tbody tr.clickable:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.data-table tbody tr.row-best {
+  background: var(--amber-dim);
+}
+
+.data-table tbody tr.row-testing {
+  background: var(--cyan-dim);
+  outline: 1px solid var(--cyan);
+}
+
+.data-table tbody tr.row-bad {
+  background: var(--crimson-dim);
+}
+
+.data-table tbody tr.row-ok {
+  background: rgba(52, 211, 153, 0.08);
+}
+
+/* Break Caesar frequency comparison chart */
+.freq-chart {
+  display: grid;
+  grid-template-columns: repeat(26, minmax(0, 1fr));
+  gap: 3px;
+  align-items: end;
+  height: 150px;
+  padding: 12px 8px 6px;
+  background: #080a0c;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.freq-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.freq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  width: 100%;
+  height: 112px;
+  justify-content: center;
+}
+
+.freq-bar-eng {
+  width: 42%;
+  background: #3b4754;
+  border-radius: 1px 1px 0 0;
+  min-height: 1px;
+}
+
+.freq-bar-cand {
+  width: 42%;
+  background: var(--amber);
+  border-radius: 1px 1px 0 0;
+  min-height: 1px;
+  transition: height 0.16s ease;
+}
+
+.freq-lbl {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+}
+
+/* Avalanche bit selector & comparison grids */
+.bit-selector {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+
+@media (min-width: 720px) {
+  .bit-selector.cols-16 {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+}
+
+.bit-btn {
+  padding: 5px 2px;
+  font-size: 11px;
+  min-width: 0;
+  border-color: var(--border);
+  background: #080a0c;
+  position: relative;
+}
+
+.bit-btn.parity {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+.bit-btn.parity::after {
+  content: "P";
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+.bit-btn.selected {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0d0f;
+}
+
+.bit-grid {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+  background: #080a0c;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 560px) {
+  .bit-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.bit-cell {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: center;
+  padding: 3px 0;
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--text-dim);
+  border: 1px solid transparent;
+}
+
+.bit-cell.one {
+  color: var(--text);
+}
+
+.bit-cell.diff {
+  background: var(--crimson-dim);
+  border-color: var(--crimson);
+  color: #fecdd3;
+  font-weight: 700;
+}
+
+.round-bar {
+  height: 6px;
+  width: 100%;
+  background: #080a0c;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.round-bar-fill {
+  height: 100%;
+  background: var(--amber);
+  transition: width 0.14s ease;
+}
+
+/* ECB image cards and block badges */
+.img-stage {
+  background: #080a0c;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.img-stage img {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: #050607;
+  border: 1px solid var(--border);
+}
+
+.block-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.block-chip {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 6px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: #080a0c;
+  word-break: break-all;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.block-chip.rep-1 { border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); color: #fde68a; }
+.block-chip.rep-2 { border-color: #2dd4bf; background: rgba(45, 212, 191, 0.14); color: #99f6e4; }
+.block-chip.rep-3 { border-color: #f43f5e; background: rgba(244, 63, 94, 0.14); color: #fecdd3; }
+.block-chip.rep-4 { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); color: #bae6fd; }
+.block-chip.rep-5 { border-color: #a3e635; background: rgba(163, 230, 53, 0.14); color: #ecfccb; }
+
+/* Steganography LSB bit badges */
+.lsb-bit {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.lsb-bit.changed {
+  background: var(--crimson-dim);
+  color: #fecdd3;
+  border: 1px solid rgba(244, 63, 94, 0.55);
+}
+
+.file-drop {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 12px;
+  background: #080a0c;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.file-drop input[type="file"] {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  max-width: 100%;
+}
+
+.empty-state {
+  padding: 22px 14px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 13px;
+}
