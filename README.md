@@ -38,6 +38,8 @@ It includes six ciphers (**Caesar**, **Playfair**, **Hill**, **DES**, **AES**, *
 
 ```
 crypto-web/
+├── app.py                      # Vercel FastAPI entrypoint (puts backend/ on sys.path)
+├── pyproject.toml              # Vercel Python 3.12+ config and runtime dependencies
 ├── backend/
 │   ├── main.py                 # FastAPI app: original endpoints, router registration, static mount
 │   ├── common.py               # Shared HTTP 400 validation route, MIME types, in-memory image helpers
@@ -163,7 +165,7 @@ Every invalid input raises `ValueError` (or fails Pydantic validation via `Reada
 - **ECB Demo:** Built directly on `aes.encrypt_block`. Images are downscaled (`64`, `96`, or `128` px) so pure-Python AES responds quickly.
 - **Digital Signature:** Signs every byte chunk of the full 256-bit SHA-256 digest below `n` (teaching scheme without RSA-PSS padding).
 - **One-Time Pad:** Uses `secrets.token_bytes`, full UTF-8 bytes, and includes a two-time pad crib-dragging lab.
-- **Hide in Image (LSB):** Processes images strictly in memory (max 5 MB / 20 MP upload, scaled to at most 1 MP when hiding), accepts PNG/BMP/JPG covers, and always outputs PNG so compression cannot destroy the LSBs.
+- **Hide in Image (LSB):** Processes images strictly in memory (max 4 MB / 20 MP upload to stay within Vercel's 4.5 MB request limit, scaled to at most 500 KP when hiding so PNG responses stay under 4.5 MB), accepts PNG/BMP/JPG covers, and always outputs PNG so compression cannot destroy the LSBs.
 
 ## 7. Testing
 
@@ -192,8 +194,20 @@ This is an educational project.
 
 ## 9. Deployment
 
-The backend serves the frontend directly, so Render deploys it as one Web Service using `render.yaml`:
+The backend serves the frontend directly, so the entire app deploys as one service on either **Vercel** or **Render**.
 
-1. Push `crypto-web/` (`backend/`, `frontend/`, `render.yaml` at repo root) to GitHub.
+### Vercel
+
+The root [app.py](app.py) and [pyproject.toml](pyproject.toml) configure Vercel's Python runtime (`[tool.vercel] entrypoint = "app:app"`, Python 3.12+, runtime dependencies only) and serve both `/api/*` and `frontend/`:
+
+1. Push the repository to GitHub (or run `vercel` / `vercel --prod` from the repo root).
+2. In Vercel: **Add New -> Project** -> import the repository (leave Root Directory as `./`).
+3. Deploy — Vercel detects `pyproject.toml` and `app:app` automatically.
+
+### Render (free tier)
+
+Uses [render.yaml](render.yaml):
+
+1. Push the repository to GitHub.
 2. Render -> **New +** -> **Blueprint** -> select the repository.
 3. Open the generated `https://...onrender.com` URL.

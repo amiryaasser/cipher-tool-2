@@ -1,6 +1,18 @@
 // API helpers, safe DOM constructors (never innerHTML for text), and shared UI utils.
 
 export const API_URL = "";
+export const MAX_UPLOAD_BYTES = 4 * 1000 * 1000; // 4 MB (leaves headroom under Vercel's 4.5 MB limit)
+
+export function validateUploadFile(file, extraBytes = 0) {
+  if (!file) return;
+  if (file.size === 0) {
+    throw new Error("The selected file is empty.");
+  }
+  if (file.size + extraBytes > MAX_UPLOAD_BYTES) {
+    const mb = (file.size / (1000 * 1000)).toFixed(2);
+    throw new Error(`Image is too large (${mb} MB). The upload limit is 4 MB.`);
+  }
+}
 
 export function prefersReducedMotion() {
   return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,6 +25,9 @@ async function parseResponse(res) {
     data = await res.json();
   } else {
     const txt = await res.text();
+    if (res.status === 413) {
+      throw new Error("Upload is too large for the server (limit is 4 MB).");
+    }
     throw new Error(res.ok ? txt : `Server error (${res.status})`);
   }
   if (!res.ok) {

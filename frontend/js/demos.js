@@ -10,6 +10,7 @@ import {
   prefersReducedMotion,
   showError,
   utf8ByteLength,
+  validateUploadFile,
 } from "./api.js";
 import { sendToTool } from "./state.js";
 
@@ -363,7 +364,10 @@ export function renderEcbDemo(headerEl, bodyEl, handoff) {
     imgBtn.textContent = "Encrypting pixels...";
     try {
       const fd = new FormData();
-      if (fileInput.files && fileInput.files[0]) fd.append("file", fileInput.files[0]);
+      if (fileInput.files && fileInput.files[0]) {
+        validateUploadFile(fileInput.files[0]);
+        fd.append("file", fileInput.files[0]);
+      }
       fd.append("key", keyInput.value);
       fd.append("size", sizeSel.value);
       const data = await apiPostForm("/api/demos/ecb/image", fd);

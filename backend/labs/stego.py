@@ -15,7 +15,7 @@ from common import png_data_url
 
 MAGIC = b"CTS1"
 HEADER_BYTES = len(MAGIC) + 1 + 4
-MAX_HIDE_PIXELS = 1_000_000          # bigger covers are scaled down to this
+MAX_HIDE_PIXELS = 500_000            # bigger covers are scaled down (keeps PNG responses < 4.5 MB)
 MAX_MESSAGE_BYTES = 50_000
 SAMPLE_PIXELS = 8                    # first pixels returned for the bit view
 

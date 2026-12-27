@@ -8,6 +8,7 @@ import {
   makeCopyButton,
   showError,
   utf8ByteLength,
+  validateUploadFile,
 } from "./api.js";
 
 export function renderOtp(headerEl, bodyEl) {
@@ -345,6 +346,7 @@ export function renderStego(headerEl, bodyEl, _handoff, onCleanup) {
     capBadge.textContent = "CHECKING CAPACITY...";
     capBadge.className = "badge badge-amber";
     try {
+      validateUploadFile(file);
       const fd = new FormData();
       fd.append("file", file);
       const d = await apiPostForm("/api/labs/stego/capacity", fd);
@@ -364,7 +366,10 @@ export function renderStego(headerEl, bodyEl, _handoff, onCleanup) {
     hideBtn.textContent = "Embedding bits...";
     try {
       const fd = new FormData();
-      if (coverInput.files?.[0]) fd.append("file", coverInput.files[0]);
+      if (coverInput.files?.[0]) {
+        validateUploadFile(coverInput.files[0], utf8ByteLength(msgInput.value) + utf8ByteLength(passInput.value));
+        fd.append("file", coverInput.files[0]);
+      }
       fd.append("message", msgInput.value);
       fd.append("password", passInput.value);
       const d = await apiPostForm("/api/labs/stego/hide", fd);
@@ -522,7 +527,10 @@ export function renderStego(headerEl, bodyEl, _handoff, onCleanup) {
     extBtn.textContent = "Scanning LSBs...";
     try {
       const fd = new FormData();
-      if (stegoInput.files?.[0]) fd.append("file", stegoInput.files[0]);
+      if (stegoInput.files?.[0]) {
+        validateUploadFile(stegoInput.files[0], utf8ByteLength(extPassInput.value));
+        fd.append("file", stegoInput.files[0]);
+      }
       fd.append("password", extPassInput.value);
       const d = await apiPostForm("/api/labs/stego/extract", fd);
       extResult.hidden = false;

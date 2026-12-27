@@ -19,7 +19,7 @@ from PIL import Image, ImageOps
 mimetypes.add_type("application/javascript", ".js")
 mimetypes.add_type("text/css", ".css")
 
-MAX_UPLOAD_BYTES = 5 * 1024 * 1024       # 5 MB
+MAX_UPLOAD_BYTES = 4 * 1000 * 1000       # 4 MB (fits under Vercel's 4.5 MB request limit)
 MAX_UPLOAD_PIXELS = 20_000_000           # about a 12-20 MP phone photo
 IMAGE_FORMATS = ("PNG", "BMP", "JPEG")
 
@@ -49,7 +49,7 @@ async def read_image(upload):
     if not data:
         raise ValueError("The uploaded file is empty.")
     if len(data) > MAX_UPLOAD_BYTES:
-        raise ValueError("Image is too large: the limit is 5 MB.")
+        raise ValueError("Image is too large: the limit is 4 MB.")
     try:
         img = Image.open(io.BytesIO(data))
     except Exception:

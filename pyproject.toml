@@ -1,0 +1,14 @@
+[project]
+name = "cipher-tool"
+version = "2.0.0"
+description = "Educational cryptography and cryptanalysis workbench"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "Pillow",
+    "python-multipart",
+]
+
+[tool.vercel]
+entrypoint = "app:app"
