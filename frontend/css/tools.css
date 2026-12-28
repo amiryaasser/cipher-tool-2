@@ -382,3 +382,24 @@ table.data-table {
   color: var(--text-muted);
   font-size: 13px;
 }
+
+/* Backend Python source code drawer */
+.source-panel {
+  margin-bottom: 14px;
+}
+
+.code-view {
+  margin: 0;
+  padding: 12px;
+  background: #060809;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+  overflow: auto;
+  max-height: 440px;
+  white-space: pre;
+  tab-size: 4;
+}

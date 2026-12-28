@@ -8,6 +8,7 @@ from algorithms import ALGORITHMS, rsa
 from attacks.router import router as attacks_router
 from demos.router import router as demos_router
 from labs.router import router as labs_router
+from source_view import router as source_router
 
 app = FastAPI(title="Classical & DES Cipher API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -55,6 +56,7 @@ def health(): return {"status": "ok"}
 app.include_router(attacks_router)
 app.include_router(demos_router)
 app.include_router(labs_router)
+app.include_router(source_router)
 
 FRONT = Path(__file__).resolve().parent.parent / "frontend"
 if FRONT.exists():

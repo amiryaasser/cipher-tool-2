@@ -1,5 +1,5 @@
 // Main application router, sidebar builder, API health check, and keyboard controls.
-import { apiGet, clear, el, svgIcon } from "./api.js";
+import { apiGet, clear, el, makeCopyButton, showError, svgIcon } from "./api.js";
 import { ALL_TOOLS, NAV_GROUPS, currentToolId, takeHandoff } from "./state.js";
 import { renderCipherTool } from "./ciphers.js";
 import { renderBreakCaesar, renderBreakRsa } from "./attacks.js";
@@ -134,6 +134,67 @@ function renderCurrentRoute() {
       renderStego(toolHeader, toolBody, handoff, onCleanup);
       break;
   }
+
+  attachSourceViewer(id);
+}
+
+function attachSourceViewer(toolId) {
+  let actions = toolHeader.querySelector(".tool-actions");
+  if (!actions) {
+    actions = el("div", { class: "tool-actions" });
+    toolHeader.append(actions);
+  }
+
+  let loadedCode = null;
+  const pathBadge = el("span", { class: "badge badge-cyan" }, "backend/...");
+  const linesBadge = el("span", { class: "badge" }, "");
+  const codePre = el("pre", { class: "code-view", dir: "ltr" }, "");
+  const errBox = el("div", { hidden: true });
+  const closeBtn = el("button", { type: "button", class: "btn-sm btn-ghost" }, "Hide");
+  const copyBtn = makeCopyButton(() => loadedCode || "", "Copy code");
+
+  const panel = el("div", { class: "panel stack source-panel", hidden: true }, [
+    el("div", { class: "panel-head" }, [
+      el("div", { class: "row" }, [
+        el("span", { class: "panel-title" }, "Backend Python Source"),
+        pathBadge,
+        linesBadge,
+      ]),
+      el("div", { class: "row" }, [copyBtn, closeBtn]),
+    ]),
+    errBox,
+    codePre,
+  ]);
+
+  const toggleBtn = el("button", { type: "button", class: "btn-sm btn-ghost" }, "View Python code");
+
+  async function toggle() {
+    if (!panel.hidden) {
+      panel.hidden = true;
+      toggleBtn.textContent = "View Python code";
+      return;
+    }
+    panel.hidden = false;
+    toggleBtn.textContent = "Hide Python code";
+    if (loadedCode !== null) return;
+    codePre.textContent = "Loading source...";
+    showError(errBox, null);
+    try {
+      const data = await apiGet(`/api/source/${encodeURIComponent(toolId)}`);
+      loadedCode = data.code;
+      pathBadge.textContent = data.path;
+      linesBadge.textContent = `${data.lines} lines`;
+      codePre.textContent = data.code;
+    } catch (e) {
+      codePre.textContent = "";
+      showError(errBox, e);
+    }
+  }
+
+  toggleBtn.addEventListener("click", toggle);
+  closeBtn.addEventListener("click", toggle);
+  actions.append(toggleBtn);
+  toolBody.prepend(panel);
 }
 
 async function checkHealth() {
